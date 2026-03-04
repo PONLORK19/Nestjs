@@ -14,25 +14,26 @@ import { createUserDto } from './dto/create-user.dto';
 export class UsersController {
   constructor(private readonly userService: UserService) {}
 
-  @Get('/:username')
-  getUser(@Param('username') username: string) {
-    return this.userService.getUser(username);
+  @Get('/:id')
+  getUser(@Param('id') id: number) {
+    return this.userService.findOne(id);
   }
 
   @Post('/')
   createUser(@Body() body: createUserDto) {
-    return this.userService.createUser(body);
+    return this.userService.create(body);
   }
 
-  @Patch('/:username')
+  @Patch('/:id')
   updateUser(
-    @Body() body: { username: string; email: string; password: string },
+    @Param('id') id: number,
+    @Body() body: { username?: string; email?: string; password?: string },
   ) {
-    return this.userService.updateUser(body);
+    return this.userService.update(Number(id), body);
   }
 
-  @Delete('/users/:username')
-  deleteUser(@Param('username') username: string) {
-    return this.userService.deleteUser(username);
+  @Delete('/:id')
+  deleteUser(@Param('id') id: number) {
+    return this.userService.remove(Number(id));
   }
 }
